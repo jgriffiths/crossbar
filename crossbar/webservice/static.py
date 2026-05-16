@@ -32,7 +32,6 @@
 import os
 import time
 
-import pkg_resources
 import importlib
 
 from autobahn.wamp import ApplicationError
@@ -122,7 +121,8 @@ class RouterWebServiceStatic(RouterWebService):
                 raise ApplicationError("crossbar.error.invalid_configuration", emsg)
             else:
                 try:
-                    static_dir = os.path.abspath(pkg_resources.resource_filename(config['package'], config['resource']))
+                    static_dir = os.path.abspath(str(importlib.resources.files(config['package']) / config['resource']))
+
                 except Exception as e:
                     emsg = "Could not import resource {} from package {}: {}".format(config['resource'], config['package'], e)
                     raise ApplicationError("crossbar.error.invalid_configuration", emsg)

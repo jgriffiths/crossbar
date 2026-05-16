@@ -30,7 +30,6 @@
 
 import os
 import importlib
-import pkg_resources
 
 from collections.abc import Mapping, Sequence
 
@@ -128,7 +127,7 @@ class WapResource(resource.Resource):
             else:
                 try:
                     # resolve template directory from package resource
-                    templates_dir = os.path.abspath(pkg_resources.resource_filename(templates_config['package'], templates_config['resource']))
+                    templates_dir = os.path.abspath(str(importlib.resources.files(templates_config['package']) / templates_config['resource']))
                 except Exception as e:
                     emsg = 'Could not import resource {} from package {}: {}'.format(templates_config['resource'], templates_config['package'], e)
                     raise ApplicationError('crossbar.error.invalid_configuration', emsg)
