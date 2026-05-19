@@ -231,13 +231,16 @@ class Dealer(object):
                     request=invoke.id,
                     session=session._session_id,
                 )
-                self._router.send(
-                    invoke.callee,
-                    message.Interrupt(
-                        request=invoke.id,
-                        mode=message.Cancel.KILLNOWAIT,
+                try:
+                    self._router.send(
+                        invoke.callee,
+                        message.Interrupt(
+                            request=invoke.id,
+                            mode=message.Cancel.KILLNOWAIT,
+                        )
                     )
-                )
+                except Exception as e:
+                    self.log.info("Exception sending interrupt: {}".format(str(e)))
 
         if session in self._session_to_registrations:
 
